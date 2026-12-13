@@ -421,7 +421,6 @@
       syncStatusEl.textContent = "🟡 Local";
     }
 
-    // Continuous arcade song engine (melody + bass groove)
     let audioCtx = null;
     let masterGain = null;
     let bgmTimer = null;
@@ -433,32 +432,32 @@
     }
     updateSoundButton();
 
-    async function ensureAudio() {
+    function unlockAudioSync() {
       if (!soundEnabled) return null;
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
       if (!audioCtx) {
         audioCtx = new Ctx();
         masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.75;
+        masterGain.gain.value = 0.85;
         masterGain.connect(audioCtx.destination);
       }
       if (audioCtx.state === "suspended") {
-        try {
-          await audioCtx.resume();
-        } catch (_) {}
+        audioCtx.resume().catch(() => {});
       }
       return audioCtx;
     }
 
-    function playNote(freq, duration, type = "triangle", gainVal = 0.09, delay = 0) {
-      if (!soundEnabled || !audioCtx || !masterGain || !freq) return;
-      const now = audioCtx.currentTime + delay;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+    function playNote(freq, duration, type = "triangle", gainVal = 0.1, delay = 0) {
+      if (!soundEnabled || !freq) return;
+      const ctxA = unlockAudioSync();
+      if (!ctxA || !masterGain) return;
+      const now = ctxA.currentTime + delay;
+      const osc = ctxA.createOscillator();
+      const gain = ctxA.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.setValueAtTime(0.001, now);
       gain.gain.linearRampToValueAtTime(gainVal, now + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
       osc.connect(gain);
@@ -467,35 +466,34 @@
       osc.stop(now + duration + 0.03);
     }
 
-    // Upbeat 16-step loop (~128 BPM eighth notes = 234ms per step)
     const melodySeq = [
-      523.25, 0, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33,
+      523.25, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 659.25,
       523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 783.99
     ];
     const bassSeq = [
-      130.81, 130.81, 196.0, 130.81, 174.61, 174.61, 196.0, 196.0,
-      130.81, 130.81, 196.0, 130.81, 174.61, 196.0, 130.81, 196.0
+      130.81, 130.81, 196.0, 196.0, 174.61, 174.61, 196.0, 196.0,
+      130.81, 130.81, 196.0, 196.0, 174.61, 196.0, 130.81, 196.0
     ];
     let bgmStep = 0;
 
-    async function startBgm() {
+    function startBgm() {
       stopBgm();
       if (!soundEnabled) return;
-      await ensureAudio();
+      unlockAudioSync();
       bgmStep = 0;
 
-      const tick = async () => {
+      const tick = () => {
         if (!running || !soundEnabled) return;
-        await ensureAudio();
+        unlockAudioSync();
         const mFreq = melodySeq[bgmStep % melodySeq.length];
         const bFreq = bassSeq[bgmStep % bassSeq.length];
-        if (mFreq) playNote(mFreq, 0.21, "triangle", 0.085, 0);
-        if (bFreq) playNote(bFreq, 0.22, "sine", 0.11, 0);
+        playNote(mFreq, 0.2, "triangle", 0.1, 0);
+        playNote(bFreq, 0.22, "sine", 0.12, 0);
         bgmStep += 1;
       };
 
       tick();
-      bgmTimer = setInterval(tick, 235);
+      bgmTimer = setInterval(tick, 225);
     }
 
     function stopBgm() {
@@ -505,61 +503,35 @@
       }
     }
 
-    soundToggleBtn.addEventListener("click", async () => {
+    soundToggleBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       localStorage.setItem("hiq_sound_on", String(soundEnabled));
       updateSoundButton();
       if (soundEnabled && running) {
-        await startBgm();
+        startBgm();
       } else {
         stopBgm();
       }
     });
 
     const QUESTIONS = [
-      {
-        q: "Which cell differentiates into antibody-secreting plasma cells?",
-        lanes: ["B Lymphocyte", "Cytotoxic T Cell", "Neutrophil"],
-        answer: 0
-      },
-      {
-        q: "Which immunoglobulin crosses the placenta to provide passive immunity?",
-        lanes: ["IgM", "IgG", "IgE"],
-        answer: 1
-      },
-      {
-        q: "Which antibody class is typically secreted as a pentamer in primary response?",
-        lanes: ["IgD", "IgA", "IgM"],
-        answer: 2
-      },
-      {
-        q: "Which immunoglobulin is predominant in mucosal secretions (saliva, tears)?",
-        lanes: ["Secretory IgA", "IgE", "IgG4"],
-        answer: 0
-      },
-      {
-        q: "Which immunoglobulin binds mast cells and mediates allergic reactions?",
-        lanes: ["IgM", "IgE", "IgD"],
-        answer: 1
-      },
-      {
-        q: "Where do B cells undergo antigen-independent maturation in humans?",
-        lanes: ["Thymus", "Bone Marrow", "Spleen"],
-        answer: 1
-      }
+      { q: "Which cell differentiates into antibody-secreting plasma cells?", lanes: ["B Lymphocyte", "Cytotoxic T Cell", "Neutrophil"], answer: 0 },
+      { q: "Which immunoglobulin crosses the placenta to provide passive immunity?", lanes: ["IgM", "IgG", "IgE"], answer: 1 },
+      { q: "Which antibody class is typically secreted as a pentamer in primary response?", lanes: ["IgD", "IgA", "IgM"], answer: 2 },
+      { q: "Which immunoglobulin is predominant in mucosal secretions (saliva, tears)?", lanes: ["Secretory IgA", "IgE", "IgG4"], answer: 0 },
+      { q: "Which immunoglobulin binds mast cells and mediates allergic reactions?", lanes: ["IgM", "IgE", "IgD"], answer: 1 },
+      { q: "Where do B cells undergo antigen-independent maturation in humans?", lanes: ["Thymus", "Bone Marrow", "Spleen"], answer: 1 }
     ];
 
     const setupPanel = document.getElementById("setupPanel");
     const gamePanel = document.getElementById("gamePanel");
     const endPanel = document.getElementById("endPanel");
     const boardPanel = document.getElementById("boardPanel");
-
     const playerNameInput = document.getElementById("playerNameInput");
     const roomCodeInput = document.getElementById("roomCodeInput");
     const paceSelect = document.getElementById("paceSelect");
     const boardRoomLabel = document.getElementById("boardRoomLabel");
     const scoreboardList = document.getElementById("scoreboardList");
-
     const hudScore = document.getElementById("hudScore");
     const hudCorrect = document.getElementById("hudCorrect");
     const hudShields = document.getElementById("hudShields");
@@ -569,7 +541,6 @@
     const lanePill1 = document.getElementById("lanePill1");
     const lanePill2 = document.getElementById("lanePill2");
     const actionCallout = document.getElementById("actionCallout");
-
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
 
@@ -640,11 +611,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function subscribeRoom(newRoom) {
@@ -652,11 +619,9 @@
       roomCodeInput.value = roomCode;
       localStorage.setItem("hiq_room_code", roomCode);
       boardRoomLabel.textContent = roomCode;
-
       renderScoreboard(readLocalScores(roomCode));
 
       if (currentRoomRef) currentRoomRef.off();
-
       if (db) {
         currentRoomRef = db.ref(`rooms/${roomCode}/scores`);
         currentRoomRef.on("value", (snap) => {
@@ -672,10 +637,8 @@
     function publishScore(finalEntry) {
       writeLocalScore(roomCode, finalEntry);
       if (!db) return;
-
       const safeKey = encodeURIComponent(finalEntry.name.trim().toLowerCase() || `player_${Date.now()}`).replace(/\./g, "_");
       const entryRef = db.ref(`rooms/${roomCode}/scores/${safeKey}`);
-
       entryRef.once("value").then((snap) => {
         const prev = snap.val();
         if (!prev || finalEntry.score >= (prev.score || 0)) {
@@ -687,34 +650,16 @@
     let animId = null;
     let lastTime = 0;
     let running = false;
-
-    let lane = 1;
-    let jumpY = 0;
-    let jumpVel = 0;
-    let slideTimer = 0;
-    let graceTimer = 3.5;
-    let invulnTimer = 0;
-
-    let score = 0;
-    let correctCount = 0;
-    let shields = 2;
-    let distance = 0;
-    let spawnCooldown = 1.6;
-    let gateCooldown = 4.2;
-    let obstacles = [];
-    let gates = [];
-    let qIndex = 0;
+    let lane = 1, jumpY = 0, jumpVel = 0, slideTimer = 0, graceTimer = 3.5, invulnTimer = 0;
+    let score = 0, correctCount = 0, shields = 2, distance = 0;
+    let spawnCooldown = 1.6, gateCooldown = 4.2, obstacles = [], gates = [], qIndex = 0;
 
     function getSpeed() {
-      const base = paceSelect.value === "steady" ? 195 : 270;
-      const ramp = Math.min(95, distance * 0.15);
-      return base + ramp;
+      return (paceSelect.value === "steady" ? 195 : 270) + Math.min(95, distance * 0.15);
     }
 
     function updateLaneHighlights() {
-      [lanePill0, lanePill1, lanePill2].forEach((el, i) => {
-        el.classList.toggle("active-lane", i === lane);
-      });
+      [lanePill0, lanePill1, lanePill2].forEach((el, i) => el.classList.toggle("active-lane", i === lane));
     }
 
     function setQuestionBanner(qObj) {
@@ -725,26 +670,15 @@
       updateLaneHighlights();
     }
 
-    async function startGame() {
+    function startGame() {
+      unlockAudioSync();
       playerName = (playerNameInput.value || "").trim() || "Student";
       localStorage.setItem("hiq_player_name", playerName);
       subscribeRoom(roomCodeInput.value);
 
-      lane = 1;
-      jumpY = 0;
-      jumpVel = 0;
-      slideTimer = 0;
-      graceTimer = 3.5;
-      invulnTimer = 0;
-
-      score = 0;
-      correctCount = 0;
-      shields = 2;
-      distance = 0;
-      spawnCooldown = 1.6;
-      gateCooldown = 4.2;
-      obstacles = [];
-      gates = [];
+      lane = 1; jumpY = 0; jumpVel = 0; slideTimer = 0; graceTimer = 3.5; invulnTimer = 0;
+      score = 0; correctCount = 0; shields = 2; distance = 0;
+      spawnCooldown = 1.6; gateCooldown = 4.2; obstacles = []; gates = [];
       qIndex = Math.floor(Math.random() * QUESTIONS.length);
 
       updateHud();
@@ -756,9 +690,9 @@
       gamePanel.classList.remove("hidden");
 
       running = true;
-      await startBgm();
-      playNote(523.25, 0.14, "sine", 0.08, 0);
-      playNote(659.25, 0.16, "sine", 0.08, 0.09);
+      startBgm();
+      playNote(523.25, 0.14, "sine", 0.1, 0);
+      playNote(659.25, 0.16, "sine", 0.1, 0.09);
 
       lastTime = performance.now();
       if (animId) cancelAnimationFrame(animId);
@@ -773,40 +707,15 @@
       updateLaneHighlights();
     }
 
-    function moveLeft() {
-      if (!running) return;
-      lane = Math.max(0, lane - 1);
-      playNote(400, 0.07, "sine", 0.05, 0);
-      updateLaneHighlights();
-    }
-
-    function moveRight() {
-      if (!running) return;
-      lane = Math.min(2, lane + 1);
-      playNote(440, 0.07, "sine", 0.05, 0);
-      updateLaneHighlights();
-    }
-
-    function triggerJump() {
-      if (!running) return;
-      if (jumpY <= 0.1) {
-        jumpVel = 520;
-        slideTimer = 0;
-        playNote(580, 0.11, "triangle", 0.06, 0);
-      }
-    }
-
-    function triggerSlide() {
-      if (!running) return;
-      slideTimer = 0.7;
-      playNote(260, 0.11, "triangle", 0.06, 0);
-    }
+    function moveLeft() { if (running) { lane = Math.max(0, lane - 1); playNote(400, 0.07, "sine", 0.06, 0); updateLaneHighlights(); } }
+    function moveRight() { if (running) { lane = Math.min(2, lane + 1); playNote(440, 0.07, "sine", 0.06, 0); updateLaneHighlights(); } }
+    function triggerJump() { if (running && jumpY <= 0.1) { jumpVel = 520; slideTimer = 0; playNote(580, 0.11, "triangle", 0.07, 0); } }
+    function triggerSlide() { if (running) { slideTimer = 0.7; playNote(260, 0.11, "triangle", 0.07, 0); } }
 
     function takeHit() {
       if (graceTimer > 0 || invulnTimer > 0) return;
-      shields -= 1;
-      invulnTimer = 1.4;
-      playNote(170, 0.22, "sawtooth", 0.08, 0);
+      shields -= 1; invulnTimer = 1.4;
+      playNote(170, 0.22, "sawtooth", 0.09, 0);
       actionCallout.textContent = "💥 Hit";
       updateHud();
       if (shields <= 0) finishRun();
@@ -816,21 +725,13 @@
       running = false;
       stopBgm();
       if (animId) cancelAnimationFrame(animId);
-
-      playNote(440, 0.14, "sine", 0.08, 0);
-      playNote(554.37, 0.14, "sine", 0.08, 0.12);
-      playNote(659.25, 0.22, "sine", 0.08, 0.24);
+      playNote(440, 0.14, "sine", 0.09, 0);
+      playNote(554.37, 0.14, "sine", 0.09, 0.12);
+      playNote(659.25, 0.22, "sine", 0.09, 0.24);
 
       const finalScore = Math.floor(score);
       const finalDist = Math.floor(distance);
-      const entry = {
-        name: playerName,
-        score: finalScore,
-        correct: correctCount,
-        distance: finalDist,
-        updatedAt: Date.now()
-      };
-      publishScore(entry);
+      publishScore({ name: playerName, score: finalScore, correct: correctCount, distance: finalDist, updatedAt: Date.now() });
 
       endSummary.textContent = `${playerName}: ${finalScore} pts (${correctCount} correct, ${finalDist} m) • Room ${roomCode}`;
       gamePanel.classList.add("hidden");
@@ -839,10 +740,8 @@
     }
 
     function spawnObstacle() {
-      const obsLane = Math.floor(Math.random() * 3);
       const types = ["toxin", "low", "high"];
-      const kind = types[Math.floor(Math.random() * types.length)];
-      obstacles.push({ lane: obsLane, z: canvas.width + 40, kind, hit: false });
+      obstacles.push({ lane: Math.floor(Math.random() * 3), z: canvas.width + 40, kind: types[Math.floor(Math.random() * types.length)], hit: false });
     }
 
     function spawnGate() {
@@ -857,54 +756,26 @@
       if (!running) return;
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
-
       const speed = getSpeed();
       distance += (speed * dt) / 15;
       score += speed * dt * 0.1;
 
-      if (graceTimer > 0) {
-        graceTimer = Math.max(0, graceTimer - dt);
-        if (graceTimer === 0 && gates.length === 0) {
-          actionCallout.textContent = "";
-        }
-      }
+      if (graceTimer > 0) { graceTimer = Math.max(0, graceTimer - dt); if (graceTimer === 0 && gates.length === 0) actionCallout.textContent = ""; }
       if (invulnTimer > 0) invulnTimer = Math.max(0, invulnTimer - dt);
       if (slideTimer > 0) slideTimer = Math.max(0, slideTimer - dt);
-
-      if (jumpY > 0 || jumpVel > 0) {
-        jumpY += jumpVel * dt;
-        jumpVel -= 1400 * dt;
-        if (jumpY <= 0) {
-          jumpY = 0;
-          jumpVel = 0;
-        }
-      }
+      if (jumpY > 0 || jumpVel > 0) { jumpY += jumpVel * dt; jumpVel -= 1400 * dt; if (jumpY <= 0) { jumpY = 0; jumpVel = 0; } }
 
       spawnCooldown -= dt;
-      if (spawnCooldown <= 0 && gates.length === 0) {
-        spawnObstacle();
-        spawnCooldown = paceSelect.value === "steady" ? 1.65 : 1.25;
-      }
-
+      if (spawnCooldown <= 0 && gates.length === 0) { spawnObstacle(); spawnCooldown = paceSelect.value === "steady" ? 1.65 : 1.25; }
       gateCooldown -= dt;
-      if (gateCooldown <= 0 && gates.length === 0) {
-        spawnGate();
-        gateCooldown = paceSelect.value === "steady" ? 7.5 : 6.0;
-      }
+      if (gateCooldown <= 0 && gates.length === 0) { spawnGate(); gateCooldown = paceSelect.value === "steady" ? 7.5 : 6.0; }
 
-      const playerX = 155;
-      const isSliding = slideTimer > 0 && jumpY <= 0.1;
-
+      const playerX = 155, isSliding = slideTimer > 0 && jumpY <= 0.1;
       for (const obs of obstacles) {
         obs.z -= speed * dt;
         if (!obs.hit && obs.lane === lane && Math.abs(obs.z - playerX) < 36) {
-          let avoided = false;
-          if (obs.kind === "low" && jumpY > 28) avoided = true;
-          if (obs.kind === "high" && isSliding) avoided = true;
-          if (!avoided) {
-            obs.hit = true;
-            takeHit();
-          }
+          const avoided = (obs.kind === "low" && jumpY > 28) || (obs.kind === "high" && isSliding);
+          if (!avoided) { obs.hit = true; takeHit(); }
         }
       }
       obstacles = obstacles.filter((o) => o.z > -80);
@@ -914,10 +785,8 @@
         if (!gate.resolved && gate.z <= playerX) {
           gate.resolved = true;
           if (lane === gate.qObj.answer) {
-            correctCount += 1;
-            score += 120;
-            playNote(659.25, 0.12, "sine", 0.08, 0);
-            playNote(880, 0.16, "sine", 0.08, 0.09);
+            correctCount += 1; score += 120;
+            playNote(659.25, 0.12, "sine", 0.09, 0); playNote(880, 0.16, "sine", 0.09, 0.09);
             actionCallout.textContent = "✅ +120";
           } else {
             actionCallout.textContent = `❌ ${gate.qObj.lanes[gate.qObj.answer]}`;
@@ -934,46 +803,28 @@
 
     function drawScene(playerX, isSliding) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const laneHeights = [112, 212, 312];
-      const laneNames = ["LEFT", "CENTER", "RIGHT"];
+      const laneHeights = [112, 212, 312], laneNames = ["LEFT", "CENTER", "RIGHT"];
 
       for (let i = 0; i < 3; i++) {
         ctx.fillStyle = i === lane ? "rgba(56, 189, 248, 0.16)" : "rgba(15, 38, 62, 0.45)";
         ctx.fillRect(0, laneHeights[i] - 34, canvas.width, 68);
-
         ctx.fillStyle = "rgba(148, 163, 184, 0.45)";
         ctx.font = "bold 10px system-ui, sans-serif";
         ctx.textAlign = "left";
         ctx.fillText(laneNames[i], 14, laneHeights[i] - 18);
-
         ctx.strokeStyle = "rgba(148, 163, 184, 0.2)";
-        ctx.beginPath();
-        ctx.moveTo(0, laneHeights[i] + 34);
-        ctx.lineTo(canvas.width, laneHeights[i] + 34);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, laneHeights[i] + 34); ctx.lineTo(canvas.width, laneHeights[i] + 34); ctx.stroke();
       }
 
       for (const gate of gates) {
         ctx.save();
-        ctx.strokeStyle = "#38bdf8";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(gate.z, 65);
-        ctx.lineTo(gate.z, 360);
-        ctx.stroke();
-
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(gate.z, 65); ctx.lineTo(gate.z, 360); ctx.stroke();
         for (let l = 0; l < 3; l++) {
           const cy = laneHeights[l];
-          ctx.fillStyle = "rgba(8, 33, 58, 0.94)";
-          ctx.fillRect(gate.z - 68, cy - 22, 136, 44);
-          ctx.strokeStyle = "#7dd3fc";
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(gate.z - 68, cy - 22, 136, 44);
-
-          ctx.fillStyle = "#f0f9ff";
-          ctx.font = "bold 12px system-ui, sans-serif";
-          ctx.textAlign = "center";
+          ctx.fillStyle = "rgba(8, 33, 58, 0.94)"; ctx.fillRect(gate.z - 68, cy - 22, 136, 44);
+          ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 1.5; ctx.strokeRect(gate.z - 68, cy - 22, 136, 44);
+          ctx.fillStyle = "#f0f9ff"; ctx.font = "bold 12px system-ui, sans-serif"; ctx.textAlign = "center";
           ctx.fillText(gate.qObj.lanes[l].slice(0, 18), gate.z, cy + 4);
         }
         ctx.restore();
@@ -981,43 +832,25 @@
 
       for (const obs of obstacles) {
         const oy = laneHeights[obs.lane];
-        ctx.save();
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
+        ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle";
         if (obs.kind === "high") {
-          ctx.fillStyle = "rgba(251, 191, 36, 0.92)";
-          ctx.fillRect(obs.z - 22, oy - 34, 44, 22);
-          ctx.fillStyle = "#08131e";
-          ctx.font = "bold 10px system-ui";
-          ctx.fillText("SLIDE ▼", obs.z, oy - 23);
+          ctx.fillStyle = "rgba(251, 191, 36, 0.92)"; ctx.fillRect(obs.z - 22, oy - 34, 44, 22);
+          ctx.fillStyle = "#08131e"; ctx.font = "bold 10px system-ui"; ctx.fillText("SLIDE ▼", obs.z, oy - 23);
         } else if (obs.kind === "low") {
-          ctx.fillStyle = "rgba(251, 113, 133, 0.92)";
-          ctx.fillRect(obs.z - 22, oy + 6, 44, 22);
-          ctx.fillStyle = "#fff";
-          ctx.font = "bold 10px system-ui";
-          ctx.fillText("JUMP ▲", obs.z, oy + 17);
+          ctx.fillStyle = "rgba(251, 113, 133, 0.92)"; ctx.fillRect(obs.z - 22, oy + 6, 44, 22);
+          ctx.fillStyle = "#fff"; ctx.font = "bold 10px system-ui"; ctx.fillText("JUMP ▲", obs.z, oy + 17);
         } else {
-          ctx.font = "26px system-ui";
-          ctx.fillText("☣️", obs.z, oy);
+          ctx.font = "26px system-ui"; ctx.fillText("☣️", obs.z, oy);
         }
         ctx.restore();
       }
 
-      const py = laneHeights[lane] - jumpY;
-      const pHeight = isSliding ? 20 : 34;
+      const py = laneHeights[lane] - jumpY, pHeight = isSliding ? 20 : 34;
       ctx.save();
-      if (graceTimer > 0 || invulnTimer > 0) {
-        ctx.globalAlpha = Math.sin(performance.now() * 0.025) > 0 ? 0.95 : 0.45;
-      }
+      if (graceTimer > 0 || invulnTimer > 0) ctx.globalAlpha = Math.sin(performance.now() * 0.025) > 0 ? 0.95 : 0.45;
       ctx.fillStyle = "#34d399";
-      ctx.beginPath();
-      ctx.roundRect(playerX - 18, py - pHeight / 2, 36, pHeight, 10);
-      ctx.fill();
-
-      ctx.fillStyle = "#041320";
-      ctx.font = "bold 12px system-ui";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
+      ctx.beginPath(); ctx.roundRect(playerX - 18, py - pHeight / 2, 36, pHeight, 10); ctx.fill();
+      ctx.fillStyle = "#041320"; ctx.font = "bold 12px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText("B", playerX, py);
       ctx.restore();
     }
@@ -1033,7 +866,6 @@
     document.getElementById("toggleBoardBtn").addEventListener("click", () => {
       boardPanel.classList.toggle("hidden");
     });
-
     document.getElementById("leftBtn").addEventListener("click", moveLeft);
     document.getElementById("rightBtn").addEventListener("click", moveRight);
     document.getElementById("jumpBtn").addEventListener("click", triggerJump);
@@ -1041,19 +873,10 @@
 
     window.addEventListener("keydown", (e) => {
       if (!running) return;
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
-        e.preventDefault();
-        moveLeft();
-      } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
-        e.preventDefault();
-        moveRight();
-      } else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") {
-        e.preventDefault();
-        triggerJump();
-      } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
-        e.preventDefault();
-        triggerSlide();
-      }
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { e.preventDefault(); moveLeft(); }
+      else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { e.preventDefault(); moveRight(); }
+      else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") { e.preventDefault(); triggerJump(); }
+      else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") { e.preventDefault(); triggerSlide(); }
     });
 
     subscribeRoom(roomCode);
