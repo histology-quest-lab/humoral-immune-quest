@@ -159,70 +159,151 @@
     box-shadow: 0 6px 0 #0369a1, 0 16px 36px rgba(15,23,42,.28);
   }
 
-  /* Cover Hero Banner with Cartoon Immune Runner Mascot */
+  /* Upgraded Editorial Front Cover with Rich Immune Illustration */
   .cover-hero {
     position: relative;
-    background: linear-gradient(135deg, #0284c7 0%, #38bdf8 55%, #99f6e4 100%);
-    border: 3px solid #0369a1;
-    border-radius: 18px;
-    padding: 12px 14px;
+    background:
+      radial-gradient(circle at 86% 18%, rgba(254, 240, 138, 0.45) 0%, transparent 36%),
+      linear-gradient(135deg, #0369a1 0%, #0284c7 45%, #0d9488 100%);
+    border: 3px solid #0c4a6e;
+    border-radius: 20px;
+    padding: 14px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
     overflow: hidden;
-    box-shadow: 0 4px 0 #0369a1;
+    box-shadow: 0 5px 0 #0c4a6e, 0 12px 24px rgba(3, 105, 161, 0.25);
+  }
+  .cover-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.16) 1.25px, transparent 1.25px);
+    background-size: 16px 16px;
+    pointer-events: none;
+    z-index: 1;
   }
   .cover-hero-text { flex: 1; min-width: 0; z-index: 2; }
+  .cover-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
   .cover-badge {
     display: inline-block;
     background: #fef08a;
     color: #854d0e;
     border: 2px solid #ca8a04;
     border-radius: 999px;
-    padding: 2px 9px;
+    padding: 2px 10px;
     font-size: 10px;
     font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: .4px;
-    margin-bottom: 4px;
+    letter-spacing: .5px;
+  }
+  .cover-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #f0f9ff;
+    border: 1.5px solid rgba(255,255,255,0.45);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 10px;
+    font-weight: 800;
   }
   .cover-hero h1 {
-    margin: 0 0 3px;
+    margin: 0 0 5px;
     color: #ffffff;
-    text-shadow: 0 2px 0 #0369a1, 0 4px 10px rgba(15,23,42,.25);
+    text-shadow: 0 2px 0 #0c4a6e, 0 6px 14px rgba(15,23,42,.28);
     font-weight: 900;
-    font-size: clamp(19px, 3.5vw, 30px);
-    line-height: 1.1;
+    font-size: clamp(20px, 3.6vw, 31px);
+    line-height: 1.08;
+    letter-spacing: -0.3px;
     text-align: left;
   }
   .cover-hero p {
-    margin: 0;
-    color: #f0f9ff;
+    margin: 0 0 8px;
+    color: #e0f2fe;
     font-size: 12px;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.35;
     text-align: left;
+  }
+  .cover-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .cover-pill {
+    background: rgba(255, 255, 255, 0.94);
+    color: #0c4a6e;
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 10.5px;
+    font-weight: 800;
+    box-shadow: 0 2px 0 rgba(12, 74, 110, 0.25);
   }
   .cover-art-box {
     flex: 0 0 auto;
-    width: 112px;
-    height: 112px;
-    background: rgba(255,255,255,0.92);
-    border: 2.5px solid #0369a1;
-    border-radius: 16px;
+    width: 146px;
+    height: 132px;
+    background: linear-gradient(180deg, #f0f9ff 0%, #ccfbf1 100%);
+    border: 2.5px solid #e0f2fe;
+    border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 3px 0 #0369a1;
+    box-shadow: 0 4px 0 #0c4a6e, inset 0 1px 0 #ffffff;
     z-index: 2;
+    padding: 4px;
   }
-  .cover-art-box svg { width: 104px; height: 104px; display: block; }
+  .cover-art-box svg { width: 138px; height: 124px; display: block; }
 
-  @media (max-width: 460px) {
-    .cover-hero { padding: 10px; gap: 8px; }
-    .cover-art-box { width: 92px; height: 92px; border-radius: 14px; }
-    .cover-art-box svg { width: 84px; height: 84px; }
+  .visual-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .visual-card {
+    background: #ffffff;
+    border: 2px solid #bae6fd;
+    border-radius: 14px;
+    padding: 8px 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 0 #e0f2fe;
+  }
+  .visual-card svg {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+  }
+  .visual-card-txt {
+    min-width: 0;
+    line-height: 1.2;
+  }
+  .visual-card-title {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #0369a1;
+  }
+  .visual-card-sub {
+    font-size: 10px;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 560px) {
+    .cover-hero { padding: 11px 12px; gap: 10px; }
+    .cover-art-box { width: 112px; height: 106px; border-radius: 15px; }
+    .cover-art-box svg { width: 104px; height: 98px; }
+    .visual-strip { grid-template-columns: 1fr; gap: 6px; }
   }
 
   .modal-card h2 { margin: 0 0 6px; color: #0369a1; font-weight: 900; text-align: center; font-size: clamp(19px, 3.2vw, 30px); }
@@ -389,41 +470,83 @@
   <div class="modal-card">
     <div class="cover-hero">
       <div class="cover-hero-text">
-        <span class="cover-badge">NRS414 Gamification • Nursing</span>
+        <div class="cover-top-row">
+          <span class="cover-badge">NRS414 • Nursing Gamification</span>
+          <span class="cover-tag">3D + 2D Auto-Fallback</span>
+        </div>
         <h1>HUMORAL IMMUNE RESPONSE</h1>
-        <p>3D Immune Runner • Antibodies, Mucosal/Allergic Roles &amp; Clinical Care</p>
+        <p>3-Lane Immune Runner • Antibody Classes, Mucosal &amp; Allergic Roles &amp; Clinical Care</p>
+        <div class="cover-pills">
+          <span class="cover-pill">🧬 40 Clinical Items</span>
+          <span class="cover-pill">💡 Instant Rationales</span>
+          <span class="cover-pill">🏅 Live Class Scores</span>
+        </div>
       </div>
       <div class="cover-art-box" aria-hidden="true">
-        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="60" cy="60" r="52" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
-          <!-- Y-Antibody emblem behind runner -->
-          <path d="M24 26 L36 38 L36 52 M48 26 L36 38" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Cartoon Pathogen token on right -->
-          <circle cx="93" cy="34" r="11" fill="#fb7185" stroke="#be123c" stroke-width="2.5"/>
-          <circle cx="90" cy="33" r="1.8" fill="#0f172a"/>
-          <circle cx="96" cy="33" r="1.8" fill="#0f172a"/>
-          <path d="M90 38 Q93 40.5 96 38" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-          <!-- Cartoon Nursing Runner -->
-          <circle cx="60" cy="36" r="13" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/>
-          <path d="M47 34 Q60 20 73 34" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
-          <path d="M57 26 H63 M60 23 V29" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
-          <rect x="49" y="33" width="22" height="7" rx="3" fill="#38bdf8" fill-opacity="0.7" stroke="#0369a1" stroke-width="1.8"/>
-          <circle cx="55.5" cy="36.5" r="1.6" fill="#0f172a"/>
-          <circle cx="64.5" cy="36.5" r="1.6" fill="#0f172a"/>
-          <path d="M56.5 42 Q60 45 63.5 42" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-          <!-- Scrubs Torso -->
-          <path d="M46 52 H74 L77 80 H43 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M56 52 L60 61 L64 52" stroke="#ffffff" stroke-width="2" fill="none"/>
-          <!-- Running Arms & Legs -->
-          <path d="M46 55 L33 67" stroke="#fde68a" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M46 55 L33 67" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-          <path d="M74 55 L87 64" stroke="#fde68a" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M74 55 L87 64" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-          <path d="M52 80 L42 100" stroke="#0369a1" stroke-width="7.5" stroke-linecap="round"/>
-          <path d="M68 80 L78 98" stroke="#0369a1" stroke-width="7.5" stroke-linecap="round"/>
-          <ellipse cx="40" cy="102" rx="7" ry="4" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
-          <ellipse cx="80" cy="100" rx="7" ry="4" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+        <svg viewBox="0 0 156 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Track Horizon & Speed Lines -->
+          <ellipse cx="78" cy="122" rx="64" ry="11" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+          <path d="M36 122 L66 84 M120 122 L90 84 M78 122 L78 84" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4"/>
+          <!-- Decorative Sparkles & Immune Bubbles -->
+          <circle cx="24" cy="28" r="5" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+          <circle cx="132" cy="24" r="4" fill="#5eead4" stroke="#0d9488" stroke-width="1.8"/>
+          <circle cx="18" cy="76" r="3.5" fill="#93c5fd"/>
+          <!-- Y-Shaped Antibody Guard on Left -->
+          <path d="M22 44 L33 55 L33 70 M44 44 L33 55" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22" cy="43" r="3.5" fill="#fef08a" stroke="#b45309" stroke-width="1.8"/>
+          <circle cx="44" cy="43" r="3.5" fill="#fef08a" stroke="#b45309" stroke-width="1.8"/>
+          <!-- Spiky Pathogen on Right -->
+          <circle cx="128" cy="46" r="12" fill="#fb7185" stroke="#be123c" stroke-width="2.5"/>
+          <path d="M128 31 V34 M128 58 V61 M113 46 H116 M140 46 H143 M117 35 L120 38 M136 54 L139 57 M139 35 L136 38 M120 54 L117 57" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="124.5" cy="45" r="2" fill="#0f172a"/>
+          <circle cx="131.5" cy="45" r="2" fill="#0f172a"/>
+          <path d="M124.5 51 Q128 54 131.5 51" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+          <!-- Hero Nursing Runner in Center -->
+          <circle cx="78" cy="43" r="14" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/>
+          <path d="M64 40 Q78 24 92 40" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+          <path d="M74.5 31 H81.5 M78 27.5 V34.5" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="66" y="39" width="24" height="8" rx="3.5" fill="#38bdf8" fill-opacity="0.72" stroke="#0369a1" stroke-width="1.8"/>
+          <circle cx="72.5" cy="43" r="1.8" fill="#0f172a"/>
+          <circle cx="83.5" cy="43" r="1.8" fill="#0f172a"/>
+          <path d="M74 49 Q78 52.5 82 49" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Scrubs Torso & Stethoscope -->
+          <path d="M63 60 H93 L96 90 H60 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M72 60 L78 71 L84 60" stroke="#ffffff" stroke-width="2.2" fill="none"/>
+          <circle cx="84" cy="77" r="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6"/>
+          <!-- Dynamic Running Limbs -->
+          <path d="M63 64 L48 77" stroke="#fde68a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M63 64 L48 77" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M93 64 L107 74" stroke="#fde68a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M93 64 L107 74" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M70 90 L57 112" stroke="#0369a1" stroke-width="8" stroke-linecap="round"/>
+          <path d="M86 90 L99 110" stroke="#0369a1" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="55" cy="114" rx="8" ry="4.2" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+          <ellipse cx="101" cy="112" rx="8" ry="4.2" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
         </svg>
+      </div>
+    </div>
+
+    <div class="visual-strip" aria-hidden="true">
+      <div class="visual-card">
+        <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><path d="M18 27 V18 L11 11 M18 18 L25 11" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="visual-card-txt">
+          <div class="visual-card-title">IgG • IgM • IgA • IgE</div>
+          <div class="visual-card-sub">Structure &amp; immune roles</div>
+        </div>
+      </div>
+      <div class="visual-card">
+        <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><path d="M18 9 L26 13 V19 C26 24 22.5 27.5 18 29 C13.5 27.5 10 24 10 19 V13 Z" fill="#2dd4bf" stroke="#0f766e" stroke-width="2"/><path d="M15 19 L17.2 21.2 L21.5 16.8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="visual-card-txt">
+          <div class="visual-card-title">Quiz Gates &amp; Shields</div>
+          <div class="visual-card-sub">x2 score + 3s shield boost</div>
+        </div>
+      </div>
+      <div class="visual-card">
+        <svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="16" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/><path d="M15.5 11 H20.5 V15.5 H25 V20.5 H20.5 V25 H15.5 V20.5 H11 V15.5 H15.5 Z" fill="#fb7185" stroke="#be123c" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <div class="visual-card-txt">
+          <div class="visual-card-title">Clinical Nursing Care</div>
+          <div class="visual-card-sub">Disorders &amp; patient safety</div>
+        </div>
       </div>
     </div>
 
@@ -2162,4 +2285,249 @@ function create2DRenderer(canvas) {
     } else if (o.type === "barrier") {
       block(x, 0, o.z, 2.1, 1.2, "#ff3b30");
       block(x, 0.3, o.z, 2.1, 0.18, "#ffffff");
-      block(x, 0.
+      block(x, 0.8, o.z, 2.1, 0.18, "#ffffff");
+    } else {
+      dot(x, 0.85, o.z, 0.95, "#7c3aed");
+      dot(x - 0.3, 1.15, o.z, 0.25, "#c4b5fd");
+    }
+  }
+
+  function drawPlayer() {
+    const x = state.playerX, y = state.playerY, k = state.isSliding ? 0.42 : 1;
+    const swing = Math.sin(state.runCycle) * 0.18;
+    ctx.fillStyle = "rgba(12,74,110,0.25)";
+    ctx.beginPath();
+    ctx.ellipse(sx(x, 0), sy(0, 0) + 3, unit * 0.7, unit * 0.18, 0, 0, Math.PI * 2);
+    ctx.fill();
+    block(x - 0.25, y + Math.max(0, swing), 0, 0.34, 0.75 * k, "#0ea5e9");
+    block(x + 0.25, y + Math.max(0, -swing), 0, 0.34, 0.75 * k, "#0ea5e9");
+    block(x, y + 0.68 * k, 0, 0.95, 1.15 * k, "#0284c7");
+    block(x, y + 0.72 * k, 0, 1.0, 0.14 * k, "#facc15");
+    block(x, y + 1.85 * k, 0, 1.05, 1.0 * k, "#e0f2fe");
+    block(x, y + 2.0 * k, 0, 0.62, 0.12 * k, "#22d3ee");
+    block(x, y + 1.12 * k, 0, 0.36, 0.1 * k, "#ef4444");
+    block(x, y + 1.0 * k, 0, 0.1, 0.36 * k, "#ef4444");
+    block(x - 0.35, y + 2.85 * k, 0, 0.3, 0.6 * k, "#facc15");
+    block(x + 0.35, y + 2.85 * k, 0, 0.3, 0.6 * k, "#facc15");
+    if (state.shieldTimer > 0) dot(x, y + 1.6 * k, 0, 1.8, "rgba(20,184,166,0.32)");
+  }
+
+  function drawSwarm() {
+    const near = state.hitCount > 0;
+    const side = state.lane === 2 ? -1 : 1;
+    const x = state.playerX + (near ? side * 1.8 : 0);
+    const z = near ? 0.6 : 1.4;
+    const base = near ? 0.6 : -0.9;
+    for (let i = 0; i < 6; i++) {
+      const a = state.runCycle * 0.2 + i * 1.047;
+      dot(x + Math.cos(a) * (near ? 0.8 : 3.4), base + Math.sin(a) * 0.5, z, i ? 0.24 : 0.45, "#ff2d55");
+    }
+  }
+
+  function draw() {
+    const sky = ctx.createLinearGradient(0, 0, 0, horizon + 30);
+    sky.addColorStop(0, "#0ea5e9");
+    sky.addColorStop(0.55, "#7dd3fc");
+    sky.addColorStop(1, "#fef9c3");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    const sunX = w * 0.78, sunY = Math.max(70, horizon * 0.45);
+    const sunGrad = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 80);
+    sunGrad.addColorStop(0, "rgba(254,240,138,1)");
+    sunGrad.addColorStop(0.35, "rgba(253,224,71,0.7)");
+    sunGrad.addColorStop(1, "rgba(253,224,71,0)");
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(sunX - 90, sunY - 90, 180, 180);
+
+    const span = w + 260;
+    for (let i = 0; i < 5; i++) {
+      const cx = (((i * span) / 5 + state.travel * (0.5 + (i % 3) * 0.2)) % span) - 130;
+      cloud(cx, horizon * (0.25 + (i % 3) * 0.17), 34 + (i % 3) * 14);
+    }
+
+    ctx.fillStyle = "#818cf8";
+    ctx.beginPath();
+    ctx.moveTo(0, horizon + 14);
+    for (let x = 0; x <= w; x += 20) ctx.lineTo(x, horizon - 24 - Math.sin(x * 0.012 + 1) * 22);
+    ctx.lineTo(w, horizon + 14);
+    ctx.fill();
+    ctx.fillStyle = "#34d399";
+    ctx.beginPath();
+    ctx.moveTo(0, horizon + 14);
+    for (let x = 0; x <= w; x += 20) ctx.lineTo(x, horizon - 6 - Math.sin(x * 0.02 + 3) * 14);
+    ctx.lineTo(w, horizon + 14);
+    ctx.fill();
+
+    const lm = ["#ec4899", "#f97316", "#8b5cf6", "#14b8a6"];
+    const lspan = w + 200;
+    for (let i = 0; i < 7; i++) {
+      const lx = (((i * lspan) / 7 + state.travel * 0.35) % lspan) - 100;
+      if (i % 3 === 2) lymphDome(lx, horizon + 14, 40 + (i % 2) * 14, i % 2 ? "#fb7185" : "#2dd4bf");
+      else antibody(lx, horizon + 14, 24 + (i % 2) * 8, lm[i % 4]);
+    }
+
+    ctx.fillStyle = "#67e8f9";
+    ctx.fillRect(0, horizon + 12, w, h - horizon);
+    quad(-22, -4.6, -100, 8, "#6ee7b7");
+    quad(4.6, 22, -100, 8, "#c4b5fd");
+    quad(-4.6, 4.6, -100, 8, "#ffffff");
+    quad(-5.3, -4.8, -100, 8, "#facc15");
+    quad(4.8, 5.3, -100, 8, "#facc15");
+    quad(LANE_X[state.lane] - 1.2, LANE_X[state.lane] + 1.2, -14, 3, "rgba(14,165,233,0.34)");
+    for (const lx of [-4.55, -1.55, 1.55, 4.55]) {
+      quad(lx - 0.22, lx + 0.22, -100, 8, "rgba(56,189,248,0.34)");
+      quad(lx - 0.05, lx + 0.05, -100, 8, "#0284c7");
+    }
+    for (let i = 0; i < 12; i++) {
+      const z = ((i * 10 + state.travel) % 120) - 114;
+      const col = i % 3 === 0 ? "#10b981" : i % 3 === 1 ? "#6366f1" : "#f59e0b";
+      block(i % 2 ? 7 : -7, 0, z, 1.4, 3.4, col);
+      dot(i % 2 ? 7 : -7, 3.5, z, 0.75, col);
+    }
+
+    const gate = state.activeGate;
+    if (gate && paintedGate !== gate.id) {
+      paintedGate = gate.id;
+      for (let i = 0; i < 3; i++) paintGateCard(cards[i].getContext("2d"), 512, 250, gate.laneAnswers[i]);
+    }
+    for (let i = state.obstacles.length - 1; i >= 0; i--) {
+      const o = state.obstacles[i];
+      if (o.z <= 0 && o.z > -90) drawObstacle(o);
+    }
+    for (let i = 0; i < state.tokenItems.length; i++) {
+      const t = state.tokenItems[i];
+      if (t.z > -90 && t.z < 4) {
+        dot(t.x, 1, t.z, 0.5, "rgba(110,231,183,0.5)");
+        dot(t.x, 1, t.z, 0.34, "#10ffa0");
+      }
+    }
+    if (gate && !gate.resolved) {
+      const s = unit * scale(gate.z);
+      for (let i = 0; i < 3; i++) {
+        ctx.drawImage(cards[i], sx(LANE_X[i], gate.z) - 1.22 * s, sy(2.35, gate.z), 2.45 * s, 1.2 * s);
+      }
+    }
+    drawPlayer();
+    for (let i = 0; i < state.obstacles.length; i++) {
+      const o = state.obstacles[i];
+      if (o.z > 0 && o.z < 3) drawObstacle(o);
+    }
+    drawSwarm();
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const p = particles[i];
+      if (p.life <= 0) continue;
+      const s = Math.max(2, unit * 0.14 * scale(p.z));
+      ctx.fillStyle = "#" + p.color.toString(16).padStart(6, "0");
+      ctx.fillRect(sx(p.x, p.z) - s / 2, sy(p.y, p.z) - s / 2, s, s);
+    }
+  }
+
+  resize();
+  return { draw, resize, lowerQuality() {} };
+}
+
+/* ============================================================================
+   BOOT
+   ============================================================================ */
+const THREE_SOURCES = [
+  "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
+  "https://unpkg.com/three@0.160.0/build/three.min.js"
+];
+let view = null;
+
+function ready() {
+  const btn = $("btn-start");
+  btn.disabled = false;
+  btn.textContent = "START IMMUNE RUN";
+}
+
+function use2D(reason) {
+  $("game-canvas").hidden = true;
+  $("fallback-canvas").hidden = false;
+  view = create2DRenderer($("fallback-canvas"));
+  toast(view ? reason + " Running in simple 2D view." : "Graphics are unavailable. Questions still work.", 4500);
+  if (!view) view = { draw() {}, resize() {}, lowerQuality() {} };
+  ready();
+}
+
+function use3D() {
+  try {
+    view = create3DRenderer($("game-canvas"));
+    ready();
+  } catch (err) {
+    use2D("3D is not supported here.");
+  }
+}
+
+function loadThree(index) {
+  if (window.THREE) { use3D(); return; }
+  if (index >= THREE_SOURCES.length) { use2D("The 3D library could not load."); return; }
+  const script = document.createElement("script");
+  let settled = false;
+  const done = (ok) => {
+    if (settled) return;
+    settled = true;
+    clearTimeout(timer);
+    if (ok && window.THREE) use3D();
+    else loadThree(index + 1);
+  };
+  const timer = setTimeout(() => done(false), 3500);
+  script.onload = () => done(true);
+  script.onerror = () => done(false);
+  script.src = THREE_SOURCES[index];
+  document.head.appendChild(script);
+}
+
+setTimeout(() => {
+  const btn = $("btn-start");
+  if (btn && btn.disabled) {
+    use2D("3D took too long to load.");
+  }
+}, 8000);
+
+$("game-canvas").addEventListener("webglcontextlost", (e) => {
+  e.preventDefault();
+  pauseRun();
+  toast("Graphics paused by your device. Recovering…", 0);
+  use2D.timer = setTimeout(() => use2D("3D could not recover."), 3000);
+});
+$("game-canvas").addEventListener("webglcontextrestored", () => {
+  clearTimeout(use2D.timer);
+  $("toast").hidden = true;
+  if (view) view.resize();
+});
+
+function onResize() { if (view) view.resize(); }
+window.addEventListener("resize", onResize);
+window.addEventListener("orientationchange", () => setTimeout(onResize, 250));
+if (window.visualViewport) window.visualViewport.addEventListener("resize", onResize);
+
+let lastTime = performance.now();
+let perfTime = 0, perfFrames = 0;
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  const raw = Math.max(0, (now - lastTime) / 1000);
+  const dt = Math.min(0.05, raw);
+  lastTime = now;
+  if (state.phase === "playing") {
+    update(dt);
+    updateParticles(dt);
+    perfTime += Math.min(raw, 0.2);
+    perfFrames++;
+    if (perfTime >= 3) {
+      if (perfFrames / perfTime < 45 && view) view.lowerQuality();
+      perfTime = 0; perfFrames = 0;
+    }
+  }
+  if (view) view.draw(dt);
+}
+
+refreshAllBoards(null);
+updateHUD();
+loadThree(0);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
